@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmConnect - Complete Demo</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">🌾 FarmConnect</div>
+    <ul class="nav-links">
+      <li><a onclick="showSection('home')">Home</a></li>
+      <li><a onclick="showSection('login')">Login</a></li>
+      <li><a onclick="showSection('customer')">Customer</a></li>
+      <li><a onclick="showSection('trader')">Trader</a></li>
+      <li><a onclick="showSection('equipment')">Equipment</a></li>
+      <li><a onclick="showSection('land')">Land</a></li>
+      <li><a onclick="showSection('calculator')">Calculator</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <!-- Home Section -->
+    <section id="home" class="section active">
+      <div class="hero">
+        <h1>🌾 FarmConnect</h1>
+        <p>Empowering Farmers Through Connection</p>
+        <p>Join a thriving ecosystem that uplifts farmers, connects communities, and drives sustainable growth.</p>
+        <button class="btn btn-primary" onclick="showSection('login')">Get Started</button>
+      </div>
+      
+      <div class="section">
+        <h2>About Us</h2>
+        <p>FarmConnect is dedicated to enhancing the lives of farmers through a connected ecosystem of technology, resources, and community support. Together, we grow stronger.</p>
+      </div>
+
+      <div class="section">
+        <h2>Features</h2>
+        <div class="role-grid">
+          <div class="role-card" onclick="showSection('customer')">
+            <h3>🛒 Customer</h3>
+            <p>Browse and purchase farm products</p>
+          </div>
+          <div class="role-card" onclick="showSection('trader')">
+            <h3>📦 Trader</h3>
+            <p>Wholesale trading platform</p>
+          </div>
+          <div class="role-card" onclick="showSection('equipment')">
+            <h3>🚜 Equipment</h3>
+            <p>Farm equipment marketplace</p>
+          </div>
+          <div class="role-card" onclick="showSection('land')">
+            <h3>🌍 Land</h3>
+            <p>Land rental and leasing</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Login Section -->
+    <section id="login" class="section">
+      <h1>Login / Sign Up</h1>
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('login-tab')">Login</button>
+        <button class="tab" onclick="switchTab('signup-tab')">Sign Up</button>
+      </div>
+
+      <div id="login-tab" class="tab-content">
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="login-username" required>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="login-password" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+      </div>
+
+      <div id="signup-tab" class="tab-content hidden">
+        <form onsubmit="handleSignup(event)">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="signup-username" required>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="signup-email" required>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="signup-password" required>
+          </div>
+          <div class="form-group">
+            <label>Role</label>
+            <select id="signup-role" required>
+              <option value="customer">Customer</option>
+              <option value="trader">Trader</option>
+              <option value="supplier">Supplier</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Sign Up</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Customer Section -->
+    <section id="customer" class="section">
+      <h1>🛒 Customer Products</h1>
+      <div class="form-group">
+        <input type="text" id="search-input" placeholder="Search products..." onkeyup="searchProducts()">
+      </div>
+      
+      <div class="product-grid" id="customer-products"></div>
+
+      <div class="cart-summary">
+        <div>
+          <strong>Cart Total: $<span id="cart-total">0.00</span></strong>
+        </div>
+        <button class="btn btn-primary" onclick="showCheckout()">Checkout</button>
+      </div>
+    </section>
+
+    <!-- Trader Section -->
+    <section id="trader" class="section">
+      <h1>📦 Wholesale Trading</h1>
+      <button class="btn btn-primary" onclick="showAddProductForm('trader')">Add Product</button>
+      
+      <div class="tabs">
+        <button class="tab active" onclick="switchTraderTab('seeds')">Seeds</button>
+        <button class="tab" onclick="switchTraderTab('samplings')">Samplings</button>
+        <button class="tab" onclick="switchTraderTab('bonsai')">Bonsai Trees</button>
+        <button class="tab" onclick="switchTraderTab('flowers')">Flowers</button>
+      </div>
+
+      <div id="seeds" class="trader-category">
+        <div class="product-grid" id="seeds-list"></div>
+      </div>
+      <div id="samplings" class="trader-category hidden">
+        <div class="product-grid" id="samplings-list"></div>
+      </div>
+      <div id="bonsai" class="trader-category hidden">
+        <div class="product-grid" id="bonsai-list"></div>
+      </div>
+      <div id="flowers" class="trader-category hidden">
+        <div class="product-grid" id="flowers-list"></div>
+      </div>
+    </section>
+
+    <!-- Equipment Section -->
+    <section id="equipment" class="section">
+      <h1>🚜 Farm Equipment</h1>
+      <button class="btn btn-primary" onclick="showAddProductForm('equipment')">Add Equipment</button>
+      
+      <div class="tabs">
+        <button class="tab active" onclick="switchEquipmentTab('tractors')">Tractors</button>
+        <button class="tab" onclick="switchEquipmentTab('plows')">Plows</button>
+        <button class="tab" onclick="switchEquipmentTab('irrigation')">Irrigation</button>
+      </div>
+
+      <div id="tractors" class="equipment-category">
+        <div class="product-grid" id="tractors-list"></div>
+      </div>
+      <div id="plows" class="equipment-category hidden">
+        <div class="product-grid" id="plows-list"></div>
+      </div>
+      <div id="irrigation" class="equipment-category hidden">
+        <div class="product-grid" id="irrigation-list"></div>
+      </div>
+    </section>
+
+    <!-- Land Section -->
+    <section id="land" class="section">
+      <h1>🌍 Available Lands</h1>
+      <button class="btn btn-primary" onclick="showAddLandForm()">Add Land Listing</button>
+      
+      <div class="tabs">
+        <button class="tab active" onclick="switchLandTab('rent')">For Rent</button>
+        <button class="tab" onclick="switchLandTab('lease')">For Lease</button>
+        <button class="tab" onclick="switchLandTab('sale')">For Sale</button>
+      </div>
+
+      <div id="rent" class="land-category">
+        <div class="product-grid" id="rent-lands"></div>
+      </div>
+      <div id="lease" class="land-category hidden">
+        <div class="product-grid" id="lease-lands"></div>
+      </div>
+      <div id="sale" class="land-category hidden">
+        <div class="product-grid" id="sale-lands"></div>
+      </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator" class="section">
+      <h1>🧮 Calculator</h1>
+      <div class="calculator">
+        <input type="text" class="calculator-display" id="calc-display" readonly value="0">
+        <div class="calculator-buttons">
+          <button onclick="calcClear()">C</button>
+          <button onclick="calcOperator('%')" class="operator">%</button>
+          <button onclick="calcOperator('/')" class="operator">÷</button>
+          <button onclick="calcOperator('*')" class="operator">×</button>
+          <button onclick="calcNumber('7')">7</button>
+          <button onclick="calcNumber('8')">8</button>
+          <button onclick="calcNumber('9')">9</button>
+          <button onclick="calcOperator('-')" class="operator">-</button>
+          <button onclick="calcNumber('4')">4</button>
+          <button onclick="calcNumber('5')">5</button>
+          <button onclick="calcNumber('6')">6</button>
+          <button onclick="calcOperator('+')" class="operator">+</button>
+          <button onclick="calcNumber('1')">1</button>
+          <button onclick="calcNumber('2')">2</button>
+          <button onclick="calcNumber('3')">3</button>
+          <button onclick="calcEquals()" class="equals">=</button>
+          <button onclick="calcNumber('0')" style="grid-column: span 2;">0</button>
+          <button onclick="calcNumber('.')">.</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checkout Section -->
+    <section id="checkout" class="section">
+      <h1>💳 Checkout</h1>
+      <div id="checkout-items"></div>
+      <div class="cart-summary">
+        <div>
+          <p>Subtotal: $<span id="checkout-subtotal">0.00</span></p>
+          <p>GST (10%): $<span id="checkout-gst">0.00</span></p>
+          <p>Platform Fee: $5.00</p>
+          <p>Transport Fee: $10.00</p>
+          <p class="total">Total: $<span id="checkout-total">0.00</span></p>
+        </div>
+      </div>
+      
+      <h2>Payment Method</h2>
+      <div class="payment-methods">
+        <div class="payment-method" onclick="selectPayment('card')">
+          <div>💳</div>
+          <p>Credit Card</p>
+        </div>
+        <div class="payment-method" onclick="selectPayment('paypal')">
+          <div>🅿️</div>
+          <p>PayPal</p>
+        </div>
+        <div class="payment-method" onclick="selectPayment('gpay')">
+          <div>G</div>
+          <p>Google Pay</p>
+        </div>
+        <div class="payment-method" onclick="selectPayment('phone')">
+          <div>📱</div>
+          <p>PhonePay</p>
+        </div>
+      </div>
+      
+      <button class="btn btn-primary" onclick="confirmOrder()" style="margin-top: 2rem; width: 100%;">Confirm Order</button>
+    </section>
+  </div>
+
+  <!-- Add Product Modal -->
+  <div id="add-product-modal" class="section" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2000; max-width: 500px; display: none; background: white; padding: 2rem;">
+    <h2 id="modal-title">Add Product</h2>
+    <form id="add-product-form" onsubmit="addProduct(event)">
+      <div class="form-group">
+        <label>Category</label>
+        <select id="product-category" required></select>
+      </div>
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" id="product-title" required>
+      </div>
+      <div class="form-group">
+        <label>Price</label>
+        <input type="number" id="product-price" required>
+      </div>
+      <div class="form-group">
+        <label>Location</label>
+        <input type="text" id="product-location" required>
+      </div>
+      <div class="form-group">
+        <label>Image URL</label>
+        <input type="url" id="product-image" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Add</button>
+      <button type="button" class="btn" onclick="closeModal()">Cancel</button>
+    </form>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
+

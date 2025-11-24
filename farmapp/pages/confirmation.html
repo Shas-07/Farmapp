@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmation - Uplifting Farmers</title>
+  <link rel="stylesheet" href="css/confirmation.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <div class="logo">
+      <img src="images/logo.jpg" alt="AgroShop Logo">
+    </div>
+    <div class="back-btn">
+      <a href="customer.html">
+        <span class="back-arrow">&#8592;</span> Go Back
+      </a>
+    </div>
+  </header>
+
+  <!-- Order Confirmation Container -->
+  <main class="confirmation-container">
+    <h1>Order Confirmation</h1>
+
+    <!-- Product Details -->
+    <div id="productList" class="product-list">
+      <!-- Dynamic Product Details will be inserted here -->
+    </div>
+
+    <!-- Fee Breakdown -->
+    <div class="fee-breakdown">
+      <p><strong>Subtotal: </strong>$<span id="subtotal">0.00</span></p>
+      <p><strong>GST (10%): </strong>$<span id="gst">0.00</span></p>
+      <p><strong>Platform Fee: </strong>$<span id="platformFee">5.00</span></p>
+      <p><strong>Transport Fee: </strong>$<span id="transportFee">10.00</span></p>
+      <p><strong>Total: </strong>$<span id="totalAmount">0.00</span></p>
+    </div>
+
+    <!-- Payment Method Section -->
+    <div class="payment-methods">
+      <h3>Select Payment Method</h3>
+      <div class="payment-icons">
+        <div class="payment-icon">
+          <img src="images/m.gif" alt="Credit Card">
+          <p>Credit Card</p>
+        </div>
+        <div class="payment-icon">
+          <img src="images/paypal.png" alt="PayPal">
+          <p>PayPal</p>
+        </div>
+        <div class="payment-icon">
+          <img src="images/Gpay.webp" alt="Google Pay">
+          <p>Google Pay</p>
+        </div>
+        <div class="payment-icon">
+          <img src="images/pp.png" alt="PhonePay">
+          <p>PhonePay</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirmation Buttons -->
+    <div class="actions">
+      <button id="confirmOrder" class="confirm-btn">Confirm Order</button>
+      <button id="cancelOrder" class="cancel-btn">Cancel Order</button>
+    </div>
+
+  </main>
+
+  <script>
+    // Fetch cart data from localStorage
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    // Calculate fees and update the page
+    function calculateFees() {
+      const subtotal = cart.reduce((sum, product) => sum + product.price, 0);
+      const gst = subtotal * 0.10;
+      const platformFee = 5.00;
+      const transportFee = 10.00;
+      const totalAmount = subtotal + gst + platformFee + transportFee;
+
+      // Update the page with these values
+      document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+      document.getElementById('gst').textContent = gst.toFixed(2);
+      document.getElementById('platformFee').textContent = platformFee.toFixed(2);
+      document.getElementById('transportFee').textContent = transportFee.toFixed(2);
+      document.getElementById('totalAmount').textContent = totalAmount.toFixed(2);
+    }
+
+    // Render products in the confirmation page
+    function renderProducts() {
+      const productList = document.getElementById('productList');
+      productList.innerHTML = ''; // Clear existing list
+
+      cart.forEach(product => {
+        const productCard = document.createElement('div');
+        productCard.classList.add('product-card');
+        productCard.innerHTML = `
+          <img src="${product.image}" alt="${product.name}">
+          <div class="product-details">
+            <h3>${product.name}</h3>
+            <p><strong>Price:</strong> $${product.price}</p>
+            <p><strong>Owner:</strong> ${product.owner}</p>
+            <p><strong>Released:</strong> ${product.released}</p>
+          </div>
+        `;
+        productList.appendChild(productCard);
+      });
+    }
+
+    // Event listener for Confirm Order button
+    document.getElementById('confirmOrder').addEventListener('click', function() {
+      // Redirect to payment page
+      window.location.href = 'payment-methods.html';
+    });
+
+    // Event listener for Cancel Order button
+    document.getElementById('cancelOrder').addEventListener('click', function() {
+      // Redirect back to the customer page (go back to previous page)
+      window.location.href = 'customer.html';
+    });
+
+    // Logout functionality
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+      // Clear the cart and log out
+      localStorage.removeItem('cart');
+      window.location.href = 'login.html'; // Redirect to login page
+    });
+
+    // Initialize page
+    renderProducts();
+    calculateFees();
+  </script>
+</body>
+</html>

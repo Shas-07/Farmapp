@@ -1,0 +1,245 @@
+/* Reset some basic styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background-image: url('agri.img/bg3.jpg'); /* Add your background image here */
+  background-size: cover;
+  background-position: center;
+  height: 100vh; /* Full viewport height */
+  display: flex;
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically */
+  color: #fff;
+  overflow: hidden;
+  animation: fadeIn 2s ease-in-out; /* Fade-in animation for the background */
+}
+
+/* Header styles */
+header {
+  width: 100%;
+  height: 110px; /* Make the header thinner */
+  padding: 30px 40px; /* Adjust padding for a thinner header */
+  background-color: rgba(0, 0, 0, 0.6);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center; /* Vertically center the logo */
+  justify-content: flex-start; /* Align logo to the left */
+}
+
+header .logo img {
+  width: 40px; /* Make the logo smaller */
+  height: auto;
+  transition: transform 0.3s ease-in-out;
+}
+
+header .logo img:hover {
+  transform: scale(1.1); /* Slight scale effect on hover */
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-top: 20px;
+  color: #fff;
+  animation: fadeInUp 1s ease-out; /* Animation for the header */
+  text-align: center;
+  margin-top: 60px; /* Add top margin to move the heading down so it's not hidden by the header */
+}
+
+/* Main form container styles */
+.form-container {
+  background-color: rgba(0, 0, 0, 0.7);
+  border-radius: 10px;
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.4);
+  transform: translateY(50px); /* Initial positioning off-screen */
+  animation: slideIn 0.8s ease-out forwards; /* Animation for form sliding in */
+}
+
+/* Form heading and role name */
+h2 {
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+  color: #fff;
+  animation: fadeInUp 1s ease-out; /* Animation for the form heading */
+}
+
+#role-name {
+  font-weight: bold;
+  color: #4CAF50;
+}
+
+/* Toggle buttons (Login / Sign Up) */
+.form-toggle {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+}
+
+.toggle-btn {
+  background-color: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  padding: 12px 25px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.toggle-btn.active {
+  background-color: #4CAF50;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-btn:hover {
+  background-color: #fff;
+  color: #4CAF50;
+  transform: scale(1.05);
+}
+
+/* Form input fields */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  position: relative;
+}
+
+.form-group label {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 15px;
+  font-size: 1.1rem;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  outline: none;
+  transition: border 0.3s ease;
+}
+
+.form-group input:focus {
+  border-color: #4CAF50;
+}
+
+.password-field {
+  position: relative;
+}
+
+.eye-icon {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.password-field img {
+  width: 22px;
+  height: 22px;
+}
+
+/* Submit button */
+.submit-btn {
+  background-color: #4CAF50;
+  color: white;
+  padding: 15px;
+  font-size: 1.2rem;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.submit-btn:hover {
+  background-color: #45a049;
+  transform: translateY(-3px);
+}
+
+/* Hidden class to hide forms */
+.hidden {
+  display: none;
+}
+
+/* Footer styles */
+footer {
+  width: 100%;
+  text-align: center;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.6);
+  position: fixed;
+  bottom: 0;
+  color: #fff;
+  animation: fadeInUp 1.5s ease-out; /* Animation for the footer */
+}
+
+/* Keyframes for animations */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Styles */
+@media (max-width: 600px) {
+  .form-container {
+    padding: 25px;
+    max-width: 90%;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .toggle-btn {
+    font-size: 0.9rem;
+  }
+
+  .submit-btn {
+    font-size: 1rem;
+  }
+}

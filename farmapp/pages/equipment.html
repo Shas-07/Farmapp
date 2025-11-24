@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipment - FarmConnect</title>
+  <link rel="stylesheet" href="css/equipment.css">
+  <script src="js/equipment.js"></script>
+</head>
+<body>
+  <!-- Header Section -->
+  <header>
+    <div class="logo">
+      <a href="home.html"><img src="images/logo.jpg" alt="FarmConnect Logo"></a>
+    </div>
+    <!-- Shortcut Container -->
+    <div class="shortcuts">
+      <a href="trader.html">Distributor</a>
+      <a href="equipment.html">Equipment</a>
+      <a href="lands.html">Lands</a>
+    </div>
+  </header>
+
+  <!-- Equipment Main Section -->
+  <main>
+    <section class="equipment">
+      <h1>Farm Equipment</h1>
+      <p>Explore various farming equipment available for wholesale trade, including tractors, plows, and irrigation systems.</p>
+
+      <!-- Add Product Icon -->
+      <div class="add-product">
+        <button onclick="showAddProductForm()">Add Equipment</button>
+      </div>
+
+      <!-- Categories Section -->
+      <div class="categories">
+        
+        <!-- Tractors Category -->
+        <div class="category">
+          <h2>Tractors</h2>
+          <div class="product-list" id="tractors-list">
+            <!-- Products will be inserted dynamically here -->
+          </div>
+        </div>
+
+        <!-- Plows Category -->
+        <div class="category">
+          <h2>Plows</h2>
+          <div class="product-list" id="plows-list">
+            <!-- Products will be inserted dynamically here -->
+          </div>
+        </div>
+
+        <!-- Irrigation Systems Category -->
+        <div class="category">
+          <h2>Irrigation Systems</h2>
+          <div class="product-list" id="irrigation-list">
+            <!-- Products will be inserted dynamically here -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Add Product Form (Initially Hidden) -->
+    <div id="add-product-form" class="add-product-form">
+      <h3>Add New Equipment</h3>
+      <form id="product-form" onsubmit="addProduct(event)">
+        <label for="category">Category:</label>
+        <select id="category" required>
+          <option value="Tractors">Tractors</option>
+          <option value="Plows">Plows</option>
+          <option value="Irrigation Systems">Irrigation Systems</option>
+        </select><br>
+
+        <label for="title">Product Title:</label>
+        <input type="text" id="title" required><br>
+
+        <label for="price">Price (₹):</label>
+        <input type="text" id="price" required><br>
+
+        <label for="location">Location:</label>
+        <input type="text" id="location" required><br>
+
+        <label for="image">Image URL:</label>
+        <input type="url" id="image" required><br>
+
+        <button type="submit">Add Product</button>
+        <button type="button" onclick="hideAddProductForm()">Cancel</button>
+      </form>
+    </div>
+
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>&copy; 2024 FarmConnect. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>

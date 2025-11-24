@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmConnect - Lands</title>
+  <link rel="stylesheet" href="css/land.css">
+  <script src="js/land.js" defer></script>
+</head>
+<body>
+  <!-- Header Section -->
+  <header>
+    <div class="logo">
+      <a href="home.html"><img src="images/logo.jpg" alt="FarmConnect Logo"></a>
+    </div>
+    <nav class="shortcuts">
+      <a href="trader.html">Trader</a>
+      <a href="equipment.html">Equipment</a>
+      <a href="lands.html">Lands</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <section class="lands">
+      <h1>Available Lands for Rent, Lease, and Buying</h1>
+      <p>Explore listings of agricultural lands across India. Manage and update listings dynamically.</p>
+      <button class="add-btn" onclick="showAddForm()">+ Add New Land</button>
+
+      <!-- Land Categories -->
+      <div class="categories">
+        <div class="category">
+          <h2>Lands for Rent</h2>
+          <div class="list" id="rent-lands"></div>
+        </div>
+        <div class="category">
+          <h2>Lands for Lease</h2>
+          <div class="list" id="lease-lands"></div>
+        </div>
+        <div class="category">
+          <h2>Lands for Sale</h2>
+          <div class="list" id="buy-lands"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add/Edit Form -->
+    <div id="form-container" class="hidden">
+      <form id="land-form" onsubmit="handleFormSubmit(event)">
+        <h3 id="form-title">Add New Land</h3>
+        <label for="category">Category:</label>
+        <select id="category" required>
+          <option value="rent-lands">For Rent</option>
+          <option value="lease-lands">For Lease</option>
+          <option value="buy-lands">For Sale</option>
+        </select>
+
+        <label for="title">Title:</label>
+        <input type="text" id="title" placeholder="Land Title" required>
+
+        <label for="location">Location:</label>
+        <input type="text" id="location" placeholder="City, State" required>
+
+        <label for="price">Price (₹):</label>
+        <input type="number" id="price" placeholder="Enter Price" required>
+
+        <label for="area">Area (in sq km):</label>
+        <input type="number" id="area" placeholder="Enter Area" required>
+
+        <label for="image">Image URL:</label>
+        <input type="url" id="image" placeholder="Paste image URL" required>
+
+        <button type="submit">Save</button>
+        <button type="button" onclick="hideForm()">Cancel</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2024 FarmConnect. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>

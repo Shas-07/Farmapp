@@ -1,0 +1,118 @@
+/* General Styles */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: url('agri.img/bg5.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: rgba(0, 128, 64, 0.8);
+  color: white;
+}
+
+header .logo img {
+  height: 50px;
+}
+
+header .shortcuts a {
+  text-decoration: none;
+  color: white;
+  margin: 0 15px;
+  font-weight: bold;
+}
+
+header .shortcuts a:hover {
+  color: yellow;
+}
+
+main {
+  padding: 20px;
+}
+
+.lands h1 {
+  text-align: center;
+  color: #fff;
+}
+
+.categories {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+
+.category {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 15px;
+  border-radius: 10px;
+  width: 30%;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 1.5s ease-in;
+}
+
+.list .item {
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.list .item img {
+  width: 100px;
+  height: 75px;
+  border-radius: 5px;
+}
+
+.list .item:hover {
+  background-color: #f9f9f9;
+}
+
+.item .edit-btn {
+  margin-left: auto;
+  cursor: pointer;
+  background: #0a8754;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.item .edit-btn:hover {
+  background-color: #065a3c;
+}
+
+/* Form Styles */
+#form-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  display: none;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

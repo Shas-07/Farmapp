@@ -1,0 +1,195 @@
+/* Global Styles */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #f7f7f7;
+    height: 100%;
+}
+
+header {
+    padding: 20px;
+    background-color: #333;
+    color: white;
+    text-align: center;
+}
+
+header .logo img {
+    width: 150px;
+}
+
+/* Transaction Page Styling */
+.transaction-container {
+    max-width: 600px;
+    margin: 80px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2.section-title {
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+/* Payment Method Selection */
+.payment-methods {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 30px;
+}
+
+.payment-card {
+    width: 160px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.payment-card:hover {
+    transform: scale(1.05);
+}
+
+.payment-card img {
+    width: 100px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.payment-button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.payment-button:hover {
+    background-color: #45a049;
+}
+
+.googlepay-btn {
+    background-color: #4285F4;
+}
+
+.googlepay-btn:hover {
+    background-color: #357ae8;
+}
+
+.credit-card-btn {
+    background-color: #333;
+}
+
+.credit-card-btn:hover {
+    background-color: #444;
+}
+
+.paypal-btn {
+    background-color: #009cde;
+}
+
+.paypal-btn:hover {
+    background-color: #007bb5;
+}
+
+/* Transaction Summary */
+.transaction-summary {
+    margin-top: 30px;
+    text-align: left;
+    font-size: 16px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+}
+
+.total {
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* Advanced Confirm Button Styling */
+.confirm-btn-container {
+    margin-top: 40px;
+    position: relative;
+}
+
+.confirm-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #f39c12;
+    color: white;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.4s ease, background-color 0.3s, box-shadow 0.3s ease, filter 0.2s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(0);
+    position: relative;
+}
+
+.confirm-btn:hover {
+    background-color: #e67e22;
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    filter: brightness(1.1);
+}
+
+.confirm-btn:active {
+    background-color: #e67e22;
+    transform: translateY(2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.confirm-btn:focus {
+    outline: none;
+    box-shadow: 0 0 10px 3px rgba(243, 156, 18, 0.5);
+    transform: scale(1.05);
+}
+
+@keyframes bounce {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.confirm-btn:active {
+    animation: bounce 0.4s ease-out;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    background-color: #333;
+    color: white;
+    padding: 15px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}

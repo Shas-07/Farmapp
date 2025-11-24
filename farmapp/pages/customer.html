@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Products - Uplifting Farmers</title>
+  <link rel="stylesheet" href="css/customer.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <div class="logo">
+      <img src="images/logo.jpg" alt="AgroShop Logo">
+    </div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search for products...">
+      <button id="searchButton">🔍</button>
+    </div>
+    <div class="tools">
+      <a href="calculator.html" title="Open Calculator"><img src="images/Calculator.webp" alt="Calculator Icon" class="calculator-icon"></a>
+    </div>
+  </header>
+
+  <!-- Product Grid -->
+  <main>
+    <div id="productList" class="product-grid">
+      <!-- Products will be dynamically inserted here -->
+    </div>
+  </main>
+
+  <!-- Cart and Wishlist Summary -->
+  <div class="cart-summary">
+    <p>Total: $<span id="totalSum">0.00 <span>
+      </p>
+    <button id="confirmBtn">Confirm</button>
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: 'Apples', price: 2.5, released: '2024-10-10', owner: 'John Doe', ownerContact: '123-456-7890', image: 'images/apple.avif' },
+      { id: 2, name: 'Bananas', price: 1.2, released: '2024-09-15', owner: 'Mary Lee', ownerContact: '987-654-3210', image: 'images/banans.jpg' },
+      { id: 3, name: 'Tomatoes', price: 3.0, released: '2024-11-01', owner: 'Raj Kumar', ownerContact: '345-678-9012', image: 'images/tomato.jpg' },
+      { id: 4, name: 'Rice', price: 1.8, released: '2024-08-25', owner: 'Priya Sharma', ownerContact: '654-321-9870', image: 'images/rice.jpg' },
+      { id: 5, name: 'Milk', price: 2.2, released: '2024-11-05', owner: 'Vikram Singh', ownerContact: '432-876-5460', image: 'images/milk.avif' }
+    ];
+
+    let cart = [];
+    let wishlist = [];
+
+    // Render Products
+    function renderProducts() {
+      const productList = document.getElementById('productList');
+      productList.innerHTML = '';
+
+      products.forEach(product => {
+        const productCard = document.createElement('div');
+        productCard.classList.add('product-card');
+        productCard.innerHTML = `
+          <img src="${product.image}" alt="${product.name}">
+          <div class="product-details">
+            <h3>${product.name}</h3>
+            <p><strong>Price:</strong> $${product.price}</p>
+            <p><strong>Released:</strong> ${product.released}</p>
+            <p><strong>Owner:</strong> ${product.owner}</p>
+            <p><strong>Contact:</strong> ${product.ownerContact}</p>
+            <button class="add-to-cart-btn" data-id="${product.id}">Add to Cart</button>
+            <button class="remove-from-cart-btn" data-id="${product.id}">Remove from Cart</button>
+          </div>
+        `;
+        productList.appendChild(productCard);
+      });
+    }
+
+    // Add to Cart
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!cart.includes(product)) {
+        cart.push(product);
+        updateCartSummary();
+      }
+    }
+
+    // Remove from Cart
+    function removeFromCart(productId) {
+      cart = cart.filter(product => product.id !== productId);
+      updateCartSummary();
+    }
+
+    // Add to Wishlist
+    function toggleWishlist(productId) {
+      const product = products.find(p => p.id === productId);
+      const isInWishlist = wishlist.includes(product);
+
+      if (isInWishlist) {
+        wishlist = wishlist.filter(p => p.id !== productId);
+      } else {
+        wishlist.push(product);
+      }
+      renderProducts();
+    }
+
+    // Update Cart Summary
+    function updateCartSummary() {
+      const totalSum = cart.reduce((sum, product) => sum + product.price, 0);
+      document.getElementById('totalSum').textContent = totalSum.toFixed(2);
+    }
+
+    // Handle Confirm Button
+    document.getElementById('confirmBtn').addEventListener('click', function() {
+      if (cart.length > 0) {
+        localStorage.setItem('cart', JSON.stringify(cart));
+        window.location.href = 'confirmation.html';
+      } else {
+        alert('Your cart is empty!');
+      }
+    });
+
+    // Search Functionality
+    document.getElementById('searchButton').addEventListener('click', function() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const filteredProducts = products.filter(product =>
+        product.name.toLowerCase().includes(searchTerm)
+      );
+      renderFilteredProducts(filteredProducts);
+    });
+
+    function renderFilteredProducts(filteredProducts) {
+      const productList = document.getElementById('productList');
+      productList.innerHTML = '';
+
+      filteredProducts.forEach(product => {
+        const productCard = document.createElement('div');
+        productCard.classList.add('product-card');
+        productCard.innerHTML = `
+          <img src="${product.image}" alt="${product.name}">
+          <div class="product-details">
+            <h3>${product.name}</h3>
+            <p><strong>Price:</strong> $${product.price}</p>
+            <p><strong>Released:</strong> ${product.released}</p>
+            <p><strong>Owner:</strong> ${product.owner}</p>
+            <p><strong>Contact:</strong> ${product.ownerContact}</p>
+            <button class="add-to-cart-btn" data-id="${product.id}">Add to Cart</button>
+            <button class="remove-from-cart-btn" data-id="${product.id}">Remove from Cart</button>
+            <span class="wishlist-icon" data-id="${product.id}" title="Add to Wishlist">❤️</span>
+          </div>
+        `;
+        productList.appendChild(productCard);
+      });
+    }
+
+    // Event Listeners
+    document.addEventListener('click', function(event) {
+      if (event.target.classList.contains('add-to-cart-btn')) {
+        const productId = parseInt(event.target.dataset.id);
+        addToCart(productId);
+      } else if (event.target.classList.contains('remove-from-cart-btn')) {
+        const productId = parseInt(event.target.dataset.id);
+        removeFromCart(productId);
+      } else if (event.target.classList.contains('wishlist-icon')) {
+        const productId = parseInt(event.target.dataset.id);
+        toggleWishlist(productId);
+      }
+    });
+
+    // Initialize Page
+    renderProducts();
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "farmconnect-demo",
+  "version": "1.0.0",
+  "description": "FarmConnect - Agricultural Marketplace Platform Demo",
+  "main": "demo/index.html",
+  "scripts": {
+    "dev": "npx serve demo",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [
+    "agriculture",
+    "marketplace",
+    "farm",
+    "demo"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/farmconnect-demo.git"
+  }
+}
+

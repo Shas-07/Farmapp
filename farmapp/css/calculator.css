@@ -1,0 +1,145 @@
+/* Global styles */
+body {
+    background: #e0e0e0; /* Light grey background */
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+  
+  header {
+    position: absolute;
+    top: 20px;
+    text-align: center;
+    width: 100%;
+    font-size: 2.5rem;
+    color: #333;
+    font-weight: bold;
+  }
+  
+  header h1 {
+    margin: 0;
+  }
+  
+  .back-button {
+    position: absolute;
+    top: 50px;
+    left: 20px;
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 16px;
+    background: #333;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+  }
+  
+  .back-button:hover {
+    background: #555;
+  }
+  
+  footer {
+    position: absolute;
+    bottom: 20px;
+    font-size: 0.9rem;
+    color: #333;
+    text-align: center;
+  }
+  
+  /* Calculator container */
+  .calculator-container {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 100%;
+    max-width: 360px; /* Ensures calculator doesn't grow too large */
+  }
+  
+  /* Calculator */
+  .calculator {
+    display: inline-block;
+    background-color: #333; /* Dark grey background for the calculator */
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  /* Display area */
+  #calc-input {
+    font-size: 2rem;
+    padding: 15px;
+    width: 100%;
+    margin-bottom: 20px;
+    background-color: #4e4e4e; /* Darker grey background for the input */
+    border: none;
+    border-radius: 5px;
+    text-align: right;
+    color: white;
+    box-sizing: border-box;
+  }
+  
+  /* Buttons */
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  
+  button {
+    padding: 20px;
+    font-size: 1.5rem;
+    border-radius: 8px;
+    background: #000; /* Black buttons */
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  button:hover {
+    background: #444; /* Darker shade on hover */
+    transform: scale(1.1);
+  }
+  
+  button:active {
+    transform: scale(0.98);
+  }
+  
+  button:focus {
+    outline: none;
+  }
+  
+  /* Special styles for clear button */
+  .clear-btn {
+    background-color: #f44336; /* Red color for 'Clear' button */
+  }
+  
+  button.zero {
+    grid-column: span 2; /* Zero button takes two columns */
+  }
+  
+  /* Button Animations */
+  button {
+    transform: scale(1);
+    animation: button-pop 0.3s ease;
+  }
+  
+  @keyframes button-pop {
+    0% {
+      transform: scale(0.9);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  

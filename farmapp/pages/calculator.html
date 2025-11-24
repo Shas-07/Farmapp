@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator - FarmConnect</title>
+  <link rel="stylesheet" href="css/calculator.css">
+</head>
+<body>
+  <header>
+    <h1></h1>
+    <a href="supplier.html" class="back-button">Back to Dashboard</a>
+  </header>
+
+  <div class="calculator-container">
+    <div class="calculator">
+      <input type="text" id="calc-input" readonly placeholder="0">
+      <div class="buttons">
+        <button onclick="clearInput()" class="clear-btn">C</button>
+        <button onclick="appendValue('%')">%</button>
+        <button onclick="appendValue('/')">÷</button>
+        <button onclick="appendValue('*')">×</button>
+
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button onclick="appendValue('-')">-</button>
+
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button onclick="appendValue('+')">+</button>
+
+        <button onclick="appendValue('1')">1</button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button onclick="calculate()">=</button>
+
+        <button onclick="appendValue('0')" class="zero">0</button>
+        <button onclick="appendValue('.')">.</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 FarmConnect. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const calcInput = document.getElementById('calc-input');
+
+    function appendValue(value) {
+      calcInput.value += value;
+    }
+
+    function clearInput() {
+      calcInput.value = '';
+    }
+
+    function calculate() {
+      try {
+        calcInput.value = eval(calcInput.value);
+      } catch {
+        calcInput.value = 'Error';
+      }
+    }
+  </script>
+</body>
+</html>
+

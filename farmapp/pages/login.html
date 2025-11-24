@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login/Sign Up - FarmConnect</title>
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <a href="home.html"><img src="images/logo.jpg" alt="FarmConnect Logo"></a>
+    </div>
+    <h1 id="role-title">Login / Sign Up</h1>
+  </header>
+  
+  <main>
+    <section class="form-container">
+      <h2 id="form-heading">Welcome, <span id="role-name">User</span></h2>
+      
+      <!-- Toggle between Login and Sign Up -->
+      <div class="form-toggle">
+        <button id="login-btn" class="toggle-btn active">Login</button>
+        <button id="signup-btn" class="toggle-btn">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <form action="enroll.html" method="POST" id="login-form">
+        <input type="hidden" name="login" value="1">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="Enter your username" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-field">
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            <span class="eye-icon" onclick="togglePasswordVisibility()">
+              <img src="images/eyeclose.png" alt="Show/Hide Password">
+            </span>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="submit-btn">Login</button>
+        </div>
+      </form>
+
+      <!-- Sign-Up Form -->
+      <form action="enroll.html" method="POST" id="signup-form" class="hidden">
+        <input type="hidden" name="signup" value="1">
+        <div class="form-group">
+          <label for="username-signup">Username</label>
+          <input type="text" id="username-signup" name="username" placeholder="Enter your username" required>
+        </div>
+        <div class="form-group">
+          <label for="email-signup">Email (Gmail)</label>
+          <input type="email" id="email-signup" name="email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label for="password-signup">Password</label>
+          <div class="password-field">
+            <input type="password" id="password-signup" name="password" placeholder="Enter your password" required>
+            <span class="eye-icon" onclick="togglePasswordVisibilitySignup()">
+              <img src="images/eyeclose.png" alt="Show/Hide Password">
+            </span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="phone-signup">Phone Number</label>
+          <input type="tel" id="phone-signup" name="phone" placeholder="Enter your phone number" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="submit-btn">Sign Up</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 FarmConnect. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Toggle between Login and Sign Up forms
+    document.addEventListener('DOMContentLoaded', () => {
+      const loginBtn = document.getElementById('login-btn');
+      const signupBtn = document.getElementById('signup-btn');
+      const loginForm = document.getElementById('login-form');
+      const signupForm = document.getElementById('signup-form');
+
+      loginBtn.addEventListener('click', () => {
+        loginForm.classList.remove('hidden');
+        signupForm.classList.add('hidden');
+        loginBtn.classList.add('active');
+        signupBtn.classList.remove('active');
+      });
+
+      signupBtn.addEventListener('click', () => {
+        signupForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+        signupBtn.classList.add('active');
+        loginBtn.classList.remove('active');
+      });
+    });
+
+    // Function to toggle password visibility for login form
+    function togglePasswordVisibility() {
+      const passwordField = document.getElementById('password');
+      const eyeIcon = document.querySelector('#login-form .password-field .eye-icon img');
+      if (passwordField.type === 'password') {
+        passwordField.type = 'text';
+        eyeIcon.src = 'images/eyeopen.png'; // Change to open eye icon
+      } else {
+        passwordField.type = 'password';
+        eyeIcon.src = 'images/eyeclose.png'; // Change to closed eye icon
+      }
+    }
+
+    // Function to toggle password visibility for signup form
+    function togglePasswordVisibilitySignup() {
+      const passwordField = document.getElementById('password-signup');
+      const eyeIcon = document.querySelector('#signup-form .password-field .eye-icon img');
+      if (passwordField.type === 'password') {
+        passwordField.type = 'text';
+        eyeIcon.src = 'images/eyeopen.png'; // Change to open eye icon
+      } else {
+        passwordField.type = 'password';
+        eyeIcon.src = 'images/eyeclose.png'; // Change to closed eye icon
+      }
+    }
+  </script>
+</body>
+</html>

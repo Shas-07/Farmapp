@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trader - FarmConnect</title>
+  <link rel="stylesheet" href="css/trader.css">
+  <script src="js/trader.js"></script>
+</head>
+<body>
+  <!-- Header Section -->
+  <header>
+    <div class="logo">
+      <a href="home.html"><img src="images/logo.jpg" alt="FarmConnect Logo"></a>
+    </div>
+    <!-- Shortcut Container -->
+    <div class="shortcuts">
+      <a href="trader.html">Distributor</a>
+      <a href="equipment.html">Equipment</a>
+      <a href="lands.html">Lands</a>
+    </div>
+  </header>
+
+  <!-- Trader Main Section -->
+  <main>
+    <section class="trader">
+      <h1>Wholesale Trading</h1>
+      <p>Explore wholesale options for various farming products including seeds, samplings, bonsai trees, and flowers.</p>
+      
+      <!-- Add Product Icon -->
+      <div class="add-product">
+        <button onclick="showAddProductForm()">Add Product</button>
+      </div>
+
+      <!-- Categories Section -->
+      <div class="categories">
+        
+        <!-- Seeds Category -->
+        <div class="category">
+          <h2>Seeds</h2>
+          <div class="product-list" id="seeds-list">
+            <!-- Products will be inserted dynamically here -->
+          </div>
+        </div>
+
+        <!-- Samplings Category -->
+        <div class="category">
+          <h2>Samplings</h2>
+          <div class="product-list" id="samplings-list">
+            <!-- Products will be inserted dynamically here -->
+          </div>
+        </div>
+
+        <!-- Bonsai Trees Category -->
+        <div class="category">
+          <h2>Bonsai Trees</h2>
+          <div class="product-list" id="bonsai-list">
+            <!-- Products will be inserted dynamically here -->
+          </div>
+        </div>
+
+        <!-- Flowers Category -->
+        <div class="category">
+          <h2>Flowers</h2>
+          <div class="product-list" id="flowers-list">
+            <!-- Products will be inserted dynamically here -->
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- Add Product Form (Initially Hidden) -->
+    <div id="add-product-form" class="add-product-form">
+      <h3>Add New Product</h3>
+      <form id="product-form" onsubmit="addProduct(event)">
+        <label for="category">Category:</label>
+        <select id="category" required>
+          <option value="Seeds">Seeds</option>
+          <option value="Samplings">Samplings</option>
+          <option value="Bonsai Trees">Bonsai Trees</option>
+          <option value="Flowers">Flowers</option>
+        </select><br>
+
+        <label for="title">Product Title:</label>
+        <input type="text" id="title" required><br>
+
+        <label for="price">Price (₹):</label>
+        <input type="text" id="price" required><br>
+
+        <label for="location">Location:</label>
+        <input type="text" id="location" required><br>
+
+        <label for="image">Image URL:</label>
+        <input type="url" id="image" required><br>
+
+        <button type="submit">Add Product</button>
+        <button type="button" onclick="hideAddProductForm()">Cancel</button>
+      </form>
+    </div>
+
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>&copy; 2024 FarmConnect. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>
